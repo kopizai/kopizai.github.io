@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 13 集 · 在画布上点一下，指哪里改哪里 · KopizAI</title>
+<meta name="description" content="想改设计上的一个小地方，不用在对话里描述它在哪里：点画布下面的对话泡泡，再点那个地方，写一句，送给 Claude。">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root { --bg:#FFFDF5; --fg:#1F1A38; --muted:#5E5A72; --card:#FFFFFF; --line:#ECE7D8; --accent:#EE4266; --yellow:#FFD23F; --code:#FFF6D6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif; }
+.top { background: var(--yellow); border-bottom: 4px solid #1F1A38; }
+.top .in, main, footer .in { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.top img { height: 52px; width: auto; display: block; }
+.top a.home { color: #1F1A38; font-weight: 700; text-decoration: none; font-size: 15px; white-space: nowrap; }
+main { padding-block: 28px 48px; }
+h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 36px 0 10px; padding-top: 8px; border-top: 2px dashed var(--line); }
+p, li { max-width: 65ch; }
+strong { color: var(--fg); }
+a { color: var(--accent); overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+.code { position: relative; margin: 12px 0; }
+pre { background: var(--code); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; padding-right: 76px; white-space: pre-wrap; word-break: break-word; font: 15px/1.7 inherit; margin: 0; }
+code { font-family: inherit; }
+.copy { position: absolute; top: 10px; right: 10px; font: 700 13px inherit; border: 2px solid #1F1A38; background: var(--yellow); color: #1F1A38; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.copy:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.meta { color: var(--muted); font-size: 14px; }
+.watches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 18px; }
+.watch { display: inline-block; margin: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 999px; text-decoration: none; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.list a { display: block; text-decoration: none; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.list a:hover { border-color: var(--accent); }
+.list .t { font-weight: 800; font-size: 18px; }
+.list .s { color: var(--muted); font-size: 15px; }
+.shots { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; }
+.shots figure { margin: 0; flex: 1 1 200px; max-width: 280px; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid var(--line); }
+.shots figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 4px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 0; }
+footer { border-top: 2px solid var(--line); }
+footer .in { padding-block: 18px 28px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="../../index.html"><img src="../../assets/logo.png" alt="KopizAI - Kopi仔"></a><a class="home" href="../../index.html">全部集数</a></div></div>
+<main>
+<h1>第 13 集 · 在画布上点一下，指哪里改哪里</h1>
+
+<p><strong>一句话：</strong> 想改设计上的一个小地方，不用在对话里描述它在哪里：点画布下面的对话泡泡，再点那个地方，写一句，送给 Claude。</p>
+<p>对照官方文档和真实界面核对日期：2026-11-30　｜　时长 46 秒　｜　非官方教学</p>
+<h2>为什么要点</h2>
+<p>官方说明里讲，留言（inline comments）让你直接点画布上的某一个地方，叫 Claude 只改那里，比在对话里描述位置快。"左上角那个杯子的脸"这种话很难讲清楚，点一下就清楚了。</p>
+<h2>跟着做</h2>
+<p><strong>第一步：点对话泡泡，再点要改的地方</strong>（视频 00:05）</p>
+<ol>
+<li>画布下面的工具列，点<strong>对话泡泡</strong>（滑过去显示 Comment，Windows 快捷键 Alt+C）</li>
+<li><strong>点你要改的那个地方</strong>，会跳出一个留言框，框顶写着它点中的是哪一张、哪个东西</li>
+<li>框里已经有 <strong>@Claude</strong>，下面 <strong>Send to Claude</strong> 也默认打勾；写一句，按箭头送出</li>
+</ol>
+<div class="shots"><figure><img src="guide-img/step1-tool.jpg" alt="点对话泡泡，再点要改的地方" loading="lazy" width="540" height="960"><figcaption>对话泡泡 → 点那个地方 → 写一句</figcaption></figure></div>
+
+<p>我们点了 C 版集点卡上那杯 kopi，写：</p>
+<pre><code>这杯 kopi 的笑脸改成眨一只眼 😉
+</code></pre>
+<p><strong>结果：不到半分钟就眨眼了</strong>（视频 00:11）</p>
+<p>对话里多了一张"Comment … sent to Claude"的卡，不到半分钟改好：右眼换成一道向上弯的弧线，左眼和笑嘴不变，卡上别的东西都没动。它也在那条留言下面回复了改了什么。</p>
+<div class="shots"><figure><img src="guide-img/step1-wink.jpg" alt="笑脸改成眨眼" loading="lazy" width="540" height="960"><figcaption>前后对比：只改了那只眼</figcaption></figure></div>
+
+<p><strong>第二步：点那一行，只写"这一行"</strong>（视频 00:19）</p>
+<p>再点 A 版背面"营业时间"那一行，留言只写：</p>
+<pre><code>这一行字放大一点
+</code></pre>
+<p>不用讲哪一张、哪一行：留言框顶已经写着它点中的是"集点卡背面 · A 醒目版"上的那行字。</p>
+<div class="shots"><figure><img src="guide-img/step2-line.jpg" alt="点营业时间那一行" loading="lazy" width="540" height="960"><figcaption>点的地方就是答案</figcaption></figure></div>
+
+<p>结果营业时间那一行放大了，上面"地址"那行没碰。它在回复里说，字从约 9.75pt 加大到约 11pt，还是一行放得下，不碰右下角的叶子（这是它自己讲的，我们没另外量）。</p>
+<div class="shots"><figure><img src="guide-img/step2-result.jpg" alt="只有那一行变大" loading="lazy" width="540" height="960"><figcaption>前后对比：只有营业时间那行变大</figcaption></figure></div>
+
+<h2>留言还是对话？</h2>
+<p>官方说明是这样分的：</p>
+<ul>
+<li><strong>留言</strong>：小地方、某一个东西（一个杯子、一行字、一个按钮）</li>
+<li><strong>对话</strong>：大改动（整体风格、加新的一段），或者要讲原因、给背景的</li>
+<li>留言偶尔会在 Claude 读到之前不见。不见了，就把同一句直接贴进对话</li>
+</ul>
+<div class="shots"><figure><img src="guide-img/when.jpg" alt="留言还是对话" loading="lazy" width="540" height="960"><figcaption>小地方用留言，大改动用对话</figcaption></figure></div>
+
+<h2>口诀</h2>
+<p><strong>小改点一下，一句改一处，大改回对话。</strong></p>
+<div class="shots"><figure><img src="guide-img/rule.jpg" alt="口诀" loading="lazy" width="540" height="960"><figcaption>口诀</figcaption></figure></div>
+
+<h2>时间点</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>想改一个小地方？别讲，直接点它</td>
+</tr>
+<tr>
+<td>00:05</td>
+<td>第一步：点对话泡泡，再点要改的地方，写一句</td>
+</tr>
+<tr>
+<td>00:11</td>
+<td>点 C 版那杯 kopi：笑脸改成眨一只眼</td>
+</tr>
+<tr>
+<td>00:19</td>
+<td>第二步：点营业时间那一行，"这一行字放大一点"</td>
+</tr>
+<tr>
+<td>00:30</td>
+<td>留言还是对话？留言不见了就贴进对话</td>
+</tr>
+<tr>
+<td>00:35</td>
+<td>口诀，下一集预告</td>
+</tr>
+</tbody>
+</table>
+<h2>顺便知道</h2>
+<ul>
+<li>一条留言讲一件事，Claude 改完会在那条留言下面回复，方便你一条一条看。</li>
+<li>留言送出后，画布上会留一个小圆点标出位置；打开留言列表可以看到全部留言。</li>
+<li>不想交给 Claude、只是留给自己或同事看的留言，把 Send to Claude 的勾拿掉。（这是界面上看到的选项，我们这次没有试。）</li>
+<li>店名、地址是示范资料，不是真的店。视频开头的乱指和气泡是动画加的。</li>
+</ul>
+<p>来源：Claude 帮助中心《Get started with Claude Design》，以及 2026 年 11 月 claude.ai 的实际操作
+<a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design">https://support.claude.com/en/articles/14604416-get-started-with-claude-design</a></p>
+</main>
+<footer><div class="in">KopizAI - Kopi仔 · 一集一招学 AI · 非官方教学，与 Anthropic 无关。界面和功能以写作当时为准。</div></footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const wrap = document.createElement('div'); wrap.className = 'code';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = '复制';
+  b.onclick = async () => {
+    const t = pre.innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = '已复制'; }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '已选中，请复制'; }
+    setTimeout(() => b.textContent = '复制', 1500);
+  };
+  wrap.appendChild(b);
+});
+</script>
+</body>
+</html>
