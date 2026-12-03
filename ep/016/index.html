@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 16 集 · 自己改完，叫 Claude 复查一次 · KopizAI</title>
+<meta name="description" content="自己动手改过设计（改字号、挪图案）之后，拿去印之前，在对话里叫 Claude 复查一次：先说&quot;先不要改&quot;，再问&quot;看得清楚吗？字够不够大、颜色对比够不够？&quot;。它会一项一项检查，还会抓到你自己改出来的问题。">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root { --bg:#FFFDF5; --fg:#1F1A38; --muted:#5E5A72; --card:#FFFFFF; --line:#ECE7D8; --accent:#EE4266; --yellow:#FFD23F; --code:#FFF6D6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif; }
+.top { background: var(--yellow); border-bottom: 4px solid #1F1A38; }
+.top .in, main, footer .in { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.top img { height: 52px; width: auto; display: block; }
+.top a.home { color: #1F1A38; font-weight: 700; text-decoration: none; font-size: 15px; white-space: nowrap; }
+main { padding-block: 28px 48px; }
+h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 36px 0 10px; padding-top: 8px; border-top: 2px dashed var(--line); }
+p, li { max-width: 65ch; }
+strong { color: var(--fg); }
+a { color: var(--accent); overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+.code { position: relative; margin: 12px 0; }
+pre { background: var(--code); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; padding-right: 76px; white-space: pre-wrap; word-break: break-word; font: 15px/1.7 inherit; margin: 0; }
+code { font-family: inherit; }
+.copy { position: absolute; top: 10px; right: 10px; font: 700 13px inherit; border: 2px solid #1F1A38; background: var(--yellow); color: #1F1A38; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.copy:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.meta { color: var(--muted); font-size: 14px; }
+.watches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 18px; }
+.watch { display: inline-block; margin: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 999px; text-decoration: none; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.list a { display: block; text-decoration: none; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.list a:hover { border-color: var(--accent); }
+.list .t { font-weight: 800; font-size: 18px; }
+.list .s { color: var(--muted); font-size: 15px; }
+.shots { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; }
+.shots figure { margin: 0; flex: 1 1 200px; max-width: 280px; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid var(--line); }
+.shots figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 4px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 0; }
+footer { border-top: 2px solid var(--line); }
+footer .in { padding-block: 18px 28px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="../../index.html"><img src="../../assets/logo.png" alt="KopizAI - Kopi仔"></a><a class="home" href="../../index.html">全部集数</a></div></div>
+<main>
+<h1>第 16 集 · 自己改完，叫 Claude 复查一次</h1>
+
+<p><strong>一句话：</strong> 自己动手改过设计（改字号、挪图案）之后，拿去印之前，在对话里叫 Claude 复查一次：先说"先不要改"，再问"看得清楚吗？字够不够大、颜色对比够不够？"。它会一项一项检查，还会抓到你自己改出来的问题。</p>
+<p>对照官方文档和真实界面核对日期：2026-12-03　｜　时长 48 秒　｜　非官方教学</p>
+<h2>为什么要复查</h2>
+<p>官方说明写：Claude 可以帮你检查设计的<strong>无障碍、颜色对比度、信息层次（主次）和好不好用</strong>，要把它当成一起做设计的伙伴，不只是生成器。</p>
+<p>我们在第 13、14 集改过集点卡背面：第 13 集用留言叫 Claude 把营业时间改大，第 14 集自己动手把地址字号 13 → 15、把叶子挪进卡里。自己改的时候只看那一处，很容易没注意到整张卡的主次变了。印出去才发现就太迟了，所以印之前先叫它复查。</p>
+<p>（第 11 集"叫 Design 帮你挑毛病"是 Claude 刚做好、还没改的时候挑；这一集是<strong>自己改过之后</strong>再查一次。）</p>
+<h2>跟着做</h2>
+<p><strong>第一步：在对话里这样问</strong>（视频 00:06）</p>
+<p>在设计旁边的对话框里打：</p>
+<pre><code>先不要改设计，帮我检查一下：A 版集点卡背面的字，客人拿在手上看得清楚吗？字够不够大、颜色对比够不够？
+</code></pre>
+<ul>
+<li><strong>先不要改设计</strong>：只要它检查。我们这次这样问，Claude 只读了设计、算了数字，没有动它。</li>
+<li><strong>客人拿在手上</strong>：说清楚是印出来、拿在手上看，它就会按实际印出来的大小算（这次它按 90×54 毫米算字号）。</li>
+<li>把"A 版集点卡背面"换成你自己的设计。</li>
+</ul>
+<div class="shots"><figure><img src="guide-img/ask.jpg" alt="在对话里叫 Claude 复查" loading="lazy" width="540" height="960"><figcaption>先说别改，再问看不看得清楚</figcaption></figure></div>
+
+<p><strong>它怎么检查：真的算对比度</strong>（视频 00:15）</p>
+<p>Claude 先写了一小段程序，一行一行算文字和底色的对比度，结论是：</p>
+<ul>
+<li>每一行字的对比度都在 <strong>7:1 以上</strong>（墨绿字配黄底 8.4:1，白字配深红 7.6:1）。它说一般要求是 4.5:1。</li>
+<li>最小的字也有 10.5pt。</li>
+<li>结论："看得清楚，可以拿去印。"</li>
+</ul>
+<p>这些数字是 Claude 算的。我们用同一条公式重算了两组颜色，结果一样。</p>
+<div class="shots"><figure><img src="guide-img/calc.jpg" alt="Claude 写程序算对比度" loading="lazy" width="540" height="960"><figcaption>它写了一小段程序来算（真实画面）</figcaption></figure><figure><img src="guide-img/verdict.jpg" alt="每一行都 7:1 以上" loading="lazy" width="540" height="960"><figcaption>每一行都 7:1 以上</figcaption></figure></div>
+
+<p><strong>它抓到的问题：主次反了</strong>（视频 00:23）</p>
+<p>唯一的建议正好是我们自己改出来的：</p>
+<ul>
+<li>地址和营业时间被我们改大到 <strong>11.25pt</strong>；</li>
+<li>最重要的三条集点规则还是 <strong>10.5pt</strong>，反而比底下的资料小；</li>
+<li>它建议把规则也加到 11.25pt，跟地址一样大。</li>
+</ul>
+<div class="shots"><figure><img src="guide-img/problem.jpg" alt="地址比规则还大，主次反了" loading="lazy" width="540" height="960"><figcaption>地址比规则还大，主次反了</figcaption></figure></div>
+
+<p><strong>它的印前提醒</strong>（视频 00:30）</p>
+<p>设计稿上算得再好，黄色在不同印刷店、不同纸张上还是会偏色。它建议：</p>
+<ol>
+<li>先打一张样；</li>
+<li>拿到店里柜台的灯光下；</li>
+<li>手臂伸直，在那个距离看一次。读得轻松，再大量印。</li>
+</ol>
+<div class="shots"><figure><img src="guide-img/print.jpg" alt="先打一张样，在柜台灯光下看" loading="lazy" width="540" height="960"><figcaption>先打一张样，在柜台灯光下看</figcaption></figure></div>
+
+<p><strong>要照它的建议改？</strong> 它最后说"要我把规则字放大，跟我说一声就行"。决定要改，就回一句"好，把规则字放大到跟地址一样"（这一集我们只示范检查，没有改）。</p>
+<h2>口诀</h2>
+<p><strong>自己改完，叫 Claude 复查一次。</strong></p>
+<div class="shots"><figure><img src="guide-img/rule.jpg" alt="口诀" loading="lazy" width="540" height="960"><figcaption>口诀</figcaption></figure></div>
+
+<h2>时间点</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>自己改完了？印之前先复查</td>
+</tr>
+<tr>
+<td>00:06</td>
+<td>这样问：先说不要改，再问看不看得清楚</td>
+</tr>
+<tr>
+<td>00:15</td>
+<td>它写程序算对比度：每一行都 7:1 以上</td>
+</tr>
+<tr>
+<td>00:23</td>
+<td>抓到问题：地址比规则还大，主次反了</td>
+</tr>
+<tr>
+<td>00:30</td>
+<td>印前提醒：先打一张样，柜台灯光下、手臂伸直看</td>
+</tr>
+<tr>
+<td>00:37</td>
+<td>口诀，下一集预告</td>
+</tr>
+</tbody>
+</table>
+<h2>顺便知道</h2>
+<ul>
+<li>对比度是文字和底色的明暗差。数字越大越容易看；Claude 说一般要求至少 4.5:1。</li>
+<li>每个人问到的回答不会一模一样；重点是它会一项一项检查，你再决定要不要改。</li>
+<li>店名、地址是示范资料，不是真的店。</li>
+</ul>
+<p>来源：Claude 帮助中心《Get started with Claude Design》，以及 2026 年 12 月 claude.ai 的实际操作
+<a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design">https://support.claude.com/en/articles/14604416-get-started-with-claude-design</a></p>
+</main>
+<footer><div class="in">KopizAI - Kopi仔 · 一集一招学 AI · 非官方教学，与 Anthropic 无关。界面和功能以写作当时为准。</div></footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const wrap = document.createElement('div'); wrap.className = 'code';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = '复制';
+  b.onclick = async () => {
+    const t = pre.innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = '已复制'; }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '已选中，请复制'; }
+    setTimeout(() => b.textContent = '复制', 1500);
+  };
+  wrap.appendChild(b);
+});
+</script>
+</body>
+</html>
