@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 17 集 · 把颜色和字体存成设计系统 · KopizAI</title>
+<meta name="description" content="做好一张满意的设计之后，在它的对话里叫 Claude 把颜色和字体&quot;存成一个设计系统&quot;，取个名字。以后开新对话，第一句说&quot;用〇〇设计系统&quot;，新的一张就会跟原来那张是同一套颜色和字体。">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root { --bg:#FFFDF5; --fg:#1F1A38; --muted:#5E5A72; --card:#FFFFFF; --line:#ECE7D8; --accent:#EE4266; --yellow:#FFD23F; --code:#FFF6D6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#16131F; --fg:#F2EFE6; --muted:#B5B0C4; --card:#211C2E; --line:#332C44; --accent:#FF6B8A; --yellow:#FFD23F; --code:#2A2338; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif; }
+.top { background: var(--yellow); border-bottom: 4px solid #1F1A38; }
+.top .in, main, footer .in { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.top img { height: 52px; width: auto; display: block; }
+.top a.home { color: #1F1A38; font-weight: 700; text-decoration: none; font-size: 15px; white-space: nowrap; }
+main { padding-block: 28px 48px; }
+h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 36px 0 10px; padding-top: 8px; border-top: 2px dashed var(--line); }
+p, li { max-width: 65ch; }
+strong { color: var(--fg); }
+a { color: var(--accent); overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+.code { position: relative; margin: 12px 0; }
+pre { background: var(--code); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; padding-right: 76px; white-space: pre-wrap; word-break: break-word; font: 15px/1.7 inherit; margin: 0; }
+code { font-family: inherit; }
+.copy { position: absolute; top: 10px; right: 10px; font: 700 13px inherit; border: 2px solid #1F1A38; background: var(--yellow); color: #1F1A38; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.copy:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.meta { color: var(--muted); font-size: 14px; }
+.watches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 18px; }
+.watch { display: inline-block; margin: 0; background: var(--accent); color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 999px; text-decoration: none; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.list a { display: block; text-decoration: none; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.list a:hover { border-color: var(--accent); }
+.list .t { font-weight: 800; font-size: 18px; }
+.list .s { color: var(--muted); font-size: 15px; }
+.shots { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; }
+.shots figure { margin: 0; flex: 1 1 200px; max-width: 280px; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid var(--line); }
+.shots figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 4px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 0; }
+footer { border-top: 2px solid var(--line); }
+footer .in { padding-block: 18px 28px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="../../index.html"><img src="../../assets/logo.png" alt="KopizAI - Kopi仔"></a><a class="home" href="../../index.html">全部集数</a></div></div>
+<main>
+<h1>第 17 集 · 把颜色和字体存成设计系统</h1>
+
+<p><strong>一句话：</strong> 做好一张满意的设计之后，在它的对话里叫 Claude 把颜色和字体"存成一个设计系统"，取个名字。以后开新对话，第一句说"用〇〇设计系统"，新的一张就会跟原来那张是同一套颜色和字体。</p>
+<p>对照官方文档和真实界面核对日期：2026-12-11　｜　时长 47 秒　｜　非官方教学</p>
+<h2>设计系统是什么</h2>
+<p>官方说明写：设计系统把你的<strong>颜色、字体、组件和版面规则</strong>存起来，Claude 之后做新的设计和简报都会照它来。Pro、Max、Ultra、Team、Enterprise 方案都可以用（目前是测试版）；Pro、Max、Ultra、Team 预设就是打开的。</p>
+<p>用 Kopi 店来说：开张海报定好了芒果黄、雨林绿、珊瑚红和几种字体。存成设计系统以后，做菜单、特价卡、集点卡都不用每次再交代一遍。</p>
+<h2>跟着做</h2>
+<p><strong>第一步：在满意的那张设计的对话里，叫它存起来</strong>（视频 00:07）</p>
+<pre><code>先不要改海报：把这份海报的颜色和字体存成一个设计系统，名字叫「Kopi 店」，以后做新的设计都照它来。
+</code></pre>
+<ul>
+<li><strong>先不要改海报</strong>：只要它存，不要动原来的设计。我们这次这样问，Claude 回答"海报和集点卡都没动"。</li>
+<li><strong>名字</strong>取短一点、好记的，等一下要叫它。</li>
+<li>把"海报""Kopi 店"换成你自己的设计和店名。</li>
+</ul>
+<div class="shots"><figure><img src="guide-img/ask.jpg" alt="在海报的对话里叫 Claude 存成设计系统" loading="lazy" width="540" height="960"><figcaption>在海报的对话里这样打</figcaption></figure></div>
+
+<p><strong>它存了什么</strong>（视频 00:17）</p>
+<p>我们这次大约 3 分钟就存好了，对话里出现一张「Kopi 店 · Design System」的卡片。打开来看，里面有：</p>
+<ul>
+<li><strong>13 种颜色</strong>：芒果黄底、雨林绿框、深墨绿字、珊瑚红……每种都写了用在哪里。</li>
+<li><strong>3 种字体</strong>：大标题、店名和饮料名、正文各一种，还有字号。</li>
+<li><strong>店里的规矩</strong>：店名怎么写、价钱写成 RM1.50、文案口气要短要亲切、红色要少用。</li>
+</ul>
+<div class="shots"><figure><img src="guide-img/saved.jpg" alt="13 种颜色、3 种字体、写法规则" loading="lazy" width="540" height="960"><figcaption>存好了：颜色、字体、写法规则（真实画面）</figcaption></figure></div>
+
+<p><strong>第二步：开新对话，第一句先叫它的名字</strong>（视频 00:22）</p>
+<pre><code>用 Kopi 店设计系统，做一张「今日特价」小卡：Kopi O 配咖椰吐司，RM3.50。
+</code></pre>
+<p>Claude 先说"我先找你的 Kopi 店设计系统"，再开始做。</p>
+<div class="shots"><figure><img src="guide-img/ask2.jpg" alt="新对话第一句说用 Kopi 店设计系统" loading="lazy" width="540" height="960"><figcaption>新对话第一句先叫它的名字</figcaption></figure></div>
+
+<p><strong>结果：一看就是同一家店</strong>（视频 00:29）</p>
+<p>做出来的特价卡用的是同一套：芒果黄面板、雨林绿外框、棕榈叶、珊瑚红价钱。</p>
+<div class="shots"><figure><img src="guide-img/result.jpg" alt="开张海报和新做的特价卡并排" loading="lazy" width="540" height="960"><figcaption>左边原来的海报，右边新对话做的（真实画面）</figcaption></figure></div>
+
+<h2>口诀</h2>
+<p><strong>颜色字体存一次，新设计叫它名字。</strong></p>
+<div class="shots"><figure><img src="guide-img/rule.jpg" alt="口诀" loading="lazy" width="540" height="960"><figcaption>口诀</figcaption></figure></div>
+
+<h2>时间点</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>每张都要再讲一次颜色和字体？存起来</td>
+</tr>
+<tr>
+<td>00:07</td>
+<td>第一步：在海报的对话里叫它存成设计系统</td>
+</tr>
+<tr>
+<td>00:17</td>
+<td>存好了：13 种颜色、3 种字体、写法规则</td>
+</tr>
+<tr>
+<td>00:22</td>
+<td>第二步：新对话第一句说"用 Kopi 店设计系统"</td>
+</tr>
+<tr>
+<td>00:29</td>
+<td>结果：同一套颜色，一看就是同一家店</td>
+</tr>
+<tr>
+<td>00:36</td>
+<td>口诀，下一集预告</td>
+</tr>
+</tbody>
+</table>
+<h2>顺便知道</h2>
+<ul>
+<li>存好的设计系统在 <strong>设置 › Capabilities › Design systems 旁边的 Manage</strong> 里，可以改名、分享、删除。</li>
+<li>那里的"⋯"菜单还有 <strong>Set as your default</strong>（设成默认），设了以后不用每次叫名字。我们这次只看到这个选项，没有按，所以没试过效果。</li>
+<li>新对话的"+"菜单里也有 Design system，但我们这次看到的子菜单只有"管理"和"新建"，不能在那里挑一个，所以教"第一句叫它的名字"。</li>
+<li>每个人问到的回答不会一模一样；店名、地址是示范资料，不是真的店。</li>
+</ul>
+<p>来源：Claude 帮助中心《Set up your design system in Claude Design》，以及 2026 年 12 月 claude.ai 的实际操作
+<a href="https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design">https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design</a></p>
+</main>
+<footer><div class="in">KopizAI - Kopi仔 · 一集一招学 AI · 非官方教学，与 Anthropic 无关。界面和功能以写作当时为准。</div></footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const wrap = document.createElement('div'); wrap.className = 'code';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = '复制';
+  b.onclick = async () => {
+    const t = pre.innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = '已复制'; }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '已选中，请复制'; }
+    setTimeout(() => b.textContent = '复制', 1500);
+  };
+  wrap.appendChild(b);
+});
+</script>
+</body>
+</html>
